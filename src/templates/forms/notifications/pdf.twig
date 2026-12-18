@@ -38,7 +38,18 @@
                     {%- if value is empty -%}
                         <span class="empty">&mdash;</span>
                     {%- elseif value is iterable -%}
-                        {{ value|join(', ') }}
+                        {#- Repeater rows are lists of arrays: one row per "; ". -#}
+                        {%- for item in value -%}
+                            {%- if not loop.first %}; {% endif -%}
+                            {%- if item is iterable -%}
+                                {%- for part in item -%}
+                                    {%- if not loop.first %}, {% endif -%}
+                                    {{- part is iterable ? part|join(', ') : part -}}
+                                {%- endfor -%}
+                            {%- else -%}
+                                {{- item -}}
+                            {%- endif -%}
+                        {%- endfor -%}
                     {%- else -%}
                         {{ value }}
                     {%- endif -%}

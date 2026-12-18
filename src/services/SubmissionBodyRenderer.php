@@ -77,7 +77,22 @@ class SubmissionBodyRenderer extends Component
             return self::EMPTY;
         }
 
-        return htmlspecialchars(is_array($value) ? implode(', ', array_map('strval', $value)) : (string) $value);
+        return htmlspecialchars($this->stringifyValue($value));
+    }
+
+    /**
+     * Flatten a stored value to text. Repeater rows are lists of arrays, so a
+     * plain strval() on each item fails with "Array to string conversion".
+     */
+    private function stringifyValue(mixed $value): string
+    {
+        if (is_array($value)) {
+            $parts = array_map(fn(mixed $item): string => $this->stringifyValue($item), $value);
+            $separator = array_filter($value, 'is_array') !== [] ? '; ' : ', ';
+            return implode($separator, array_filter($parts, static fn(string $part): bool => $part !== ''));
+        }
+
+        return is_scalar($value) || $value instanceof \Stringable ? (string) $value : '';
     }
 
     /**
