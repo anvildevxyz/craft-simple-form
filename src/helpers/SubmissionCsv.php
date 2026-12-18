@@ -160,7 +160,7 @@ final class SubmissionCsv
 
         // Pass 2: warm the asset cache per batch (merged) and emit each row
         // through the same path {@see self::fromSubmissions()} uses.
-        foreach ($query->batch($batchSize) as $batch) {
+        foreach (self::batches($query, $batchSize) as $batch) {
             $submissions = self::onlySubmissions($batch);
             self::warmAssetCache($submissions, true);
             foreach ($submissions as $submission) {
@@ -279,7 +279,7 @@ final class SubmissionCsv
         $keep = ($onlyColumns === null || $onlyColumns === []) ? null : array_flip($onlyColumns);
 
         $rows = [];
-        foreach ($query->batch($batchSize) as $batch) {
+        foreach (self::batches($query, $batchSize) as $batch) {
             $submissions = self::onlySubmissions($batch);
             self::warmAssetCache($submissions, true);
             foreach ($submissions as $submission) {
@@ -669,7 +669,7 @@ final class SubmissionCsv
         $includeQuiz = false;
         $includeAttribution = false;
 
-        foreach ($query->batch($batchSize) as $batch) {
+        foreach (self::batches($query, $batchSize) as $batch) {
             foreach (self::onlySubmissions($batch) as $submission) {
                 self::discoverColumnsInto($submission, $columns, $seen);
                 $includeQuiz = $includeQuiz || $submission->quizScore !== null;
@@ -682,6 +682,22 @@ final class SubmissionCsv
             'includeQuiz' => $includeQuiz,
             'includeAttribution' => $includeAttribution,
         ];
+    }
+
+    /**
+     * Iterate an element query in batches of hydrated elements.
+     *
+     * Craft 6's element query has no Yii `batch()`. Its Laravel `lazy()` reads
+     * one page of `$batchSize` rows at a time, and `chunk()` groups them, so
+     * memory stays bounded the same way.
+     *
+     * @param ElementQueryInterface $query
+     * @param int $batchSize elements per batch
+     * @return iterable<iterable<mixed>>
+     */
+    private static function batches(ElementQueryInterface $query, int $batchSize): iterable
+    {
+        return $query->lazy($batchSize)->chunk($batchSize);
     }
 
     /**
