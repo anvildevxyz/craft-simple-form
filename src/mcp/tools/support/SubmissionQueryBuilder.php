@@ -27,7 +27,8 @@ final class SubmissionQueryBuilder
     {
         // Submissions are localized; search across all sites so results don't
         // depend on the request's resolved site (see the multi-site memory note).
-        $query = Submission::find()->siteId('*');
+        // unique() keeps one row per submission, not one per site it is on.
+        $query = Submission::find()->siteId('*')->unique();
 
         if (isset($args['formId'])) {
             $query->formId((int)$args['formId']);
