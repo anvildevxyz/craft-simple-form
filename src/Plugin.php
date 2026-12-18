@@ -76,6 +76,7 @@ use craft\web\UrlManager;
 use craft\web\View;
 use CraftCms\Cms\Mcp\CapabilityRegistry;
 use CraftCms\Cms\Mcp\Events\CollectingAdminInstructions as NativeCollectingAdminInstructions;
+use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Support\Facades\Event as LaravelEvent;
 use yii\base\Event;
 
@@ -372,14 +373,14 @@ class Plugin extends BasePlugin
         }
 
         // Optionally deploy code-defined forms after `craft up` (#226 follow-up).
-        // Off by default; the handler only acts on the `up` index action with the
-        // setting on (UpController runs only in console, so this is console-only in
-        // practice). Registered unconditionally so it is testable.
-        Event::on(
-            \craft\console\controllers\UpController::class,
-            \craft\console\Controller::EVENT_AFTER_ACTION,
-            function(\yii\base\ActionEvent $e): void {
-                if ($e->action->id !== 'index' || !$this->getSettings()->applyFormsConfigOnUp) {
+        // Off by default. On Craft 6 `craft:up` is a Laravel command, so the
+        // legacy UpController's EVENT_AFTER_ACTION never fires: listen for the
+        // command's own CommandFinished event instead, and act only on a
+        // successful run with the setting on.
+        LaravelEvent::listen(
+            CommandFinished::class,
+            function(CommandFinished $event): void {
+                if ($event->command !== 'craft:up' || $event->exitCode !== 0 || !$this->getSettings()->applyFormsConfigOnUp) {
                     return;
                 }
                 try {
