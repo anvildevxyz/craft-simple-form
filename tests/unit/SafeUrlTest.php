@@ -3,7 +3,9 @@
 namespace anvildev\simpleform\tests\unit;
 
 use anvildev\simpleform\helpers\SafeUrl;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 /**
  * SSRF guard (audit finding F3, CWE-918). Uses IP-literal and localhost hosts so
@@ -41,9 +43,7 @@ class SafeUrlTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider blockedUrls
-     */
+    #[DataProvider('blockedUrls')]
     public function testBlockedUrlsAreRejected(string $url): void
     {
         $this->assertFalse(SafeUrl::isPublicHttpUrl($url), "$url should be blocked");
@@ -65,9 +65,7 @@ class SafeUrlTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider allowedUrls
-     */
+    #[DataProvider('allowedUrls')]
     public function testPublicUrlsAreAllowed(string $url): void
     {
         $this->assertTrue(SafeUrl::isPublicHttpUrl($url), "$url should be allowed");
@@ -92,9 +90,7 @@ class SafeUrlTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider blockedRedirectUrls
-     */
+    #[DataProvider('blockedRedirectUrls')]
     public function testBlockedRedirectUrlsAreRejected(string $url, ?string $siteHost): void
     {
         $this->assertFalse(SafeUrl::isSafeRedirectUrl($url, $siteHost));
@@ -111,9 +107,7 @@ class SafeUrlTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider allowedRedirectUrls
-     */
+    #[DataProvider('allowedRedirectUrls')]
     public function testAllowedRedirectUrls(string $url, ?string $siteHost): void
     {
         $this->assertTrue(SafeUrl::isSafeRedirectUrl($url, $siteHost));
@@ -143,9 +137,8 @@ class SafeUrlTest extends TestCase
      * model that records `addError`. The acceptance branch never reaches
      * `Craft::t`, so no Craft bootstrap is needed here; the rejection/translation
      * path is covered end-to-end in the integration suite.
-     *
-     * @dataProvider acceptableSettingUrls
      */
+    #[DataProvider('acceptableSettingUrls')]
     public function testSettingUrlRuleAcceptsValidUrl(string $value): void
     {
         $errors = $this->runSettingRule($value);
@@ -189,5 +182,35 @@ class SafeUrlTest extends TestCase
         \Closure::bind($validator, $model)('url', null, null, $value);
 
         return $model->flagged;
+    }
+
+    /**
+     * Regression for the real dispatch failures this caused in practice: a
+     * separate `CURLOPT_RESOLVE` entry per IP maps every one to the *same*
+     * `host:port` key, so curl keeps only the last one added instead of
+     * trying each in turn. On a host with both A and AAAA records, on an
+     * IPv4-only runtime (DNS resolves AAAA regardless of whether this host
+     * can route IPv6), that silently pins to the unreachable IPv6 address
+     * and the request fails outright — confirmed against a real target
+     * (`httpbin.org`) in this exact shape before the fix. The resolve list
+     * must instead collapse into one comma-separated entry per host:port,
+     * which lets curl fall through to the next address.
+     */
+    public function testResolveOptionCombinesMultipleIpsIntoOneEntry(): void
+    {
+        $method = new ReflectionMethod(SafeUrl::class, 'resolveOption');
+
+        $result = $method->invoke(null, 'example.com', 443, ['1.2.3.4', '2600:1f18::1', '5.6.7.8']);
+
+        $this->assertSame('example.com:443:1.2.3.4,2600:1f18::1,5.6.7.8', $result);
+    }
+
+    public function testResolveOptionWithASingleIp(): void
+    {
+        $method = new ReflectionMethod(SafeUrl::class, 'resolveOption');
+
+        $result = $method->invoke(null, 'example.com', 443, ['1.2.3.4']);
+
+        $this->assertSame('example.com:443:1.2.3.4', $result);
     }
 }

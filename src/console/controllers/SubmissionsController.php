@@ -75,7 +75,7 @@ class SubmissionsController extends Controller
             return ExitCode::DATAERR;
         }
 
-        $query = Submission::find()->siteId('*');
+        $query = Submission::find()->siteId('*')->unique();
         if ($formId !== null) {
             $query->formId($formId);
         }
@@ -112,7 +112,7 @@ class SubmissionsController extends Controller
         // reported total matches the rows actually written (the id scan can include
         // trashed rows the element query excludes), which matters in a GDPR
         // subject-access response.
-        $query = Submission::find()->siteId('*')->id($ids);
+        $query = Submission::find()->siteId('*')->unique()->id($ids);
         $exported = $ids === [] ? 0 : (int) $query->count();
         $csv = $ids === []
             ? SubmissionCsv::fromSubmissions([])

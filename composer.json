@@ -1,7 +1,7 @@
 {
   "name": "anvildev/craft-simple-form",
   "description": "A lightweight, translatable form builder for Craft CMS",
-  "version": "1.2.0",
+  "version": "2.0.0-beta.1",
   "type": "craft-plugin",
   "license": "proprietary",
   "keywords": ["craft", "cms", "craftcms", "forms", "form-builder", "translatable"],
@@ -18,12 +18,13 @@
     "docs": "https://github.com/anvildevxyz/craft-simple-form/tree/main/docs"
   },
   "require": {
-    "php": "^8.2",
-    "craftcms/cms": "^5.0"
+    "php": "^8.5",
+    "craftcms/cms": "^6.0.0-beta.1",
+    "craftcms/yii2-adapter": "^6.0.0-beta.1"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10.5",
-    "phpstan/phpstan": "^1.11",
+    "phpunit/phpunit": "^12.0",
+    "phpstan/phpstan": "^2.0",
     "craftcms/phpstan": "dev-main",
     "craftcms/ecs": "dev-main",
     "codeception/codeception": "^5.2",
@@ -32,7 +33,6 @@
     "dompdf/dompdf": "^2.0 || ^3.0"
   },
   "suggest": {
-    "stimmt/craft-mcp": "Exposes Simple Form's read-only integration tools (plus form/submission tools) over the Model Context Protocol so AI agents can introspect forms and integration dispatch health.",
     "craftcms/commerce": "Enables the Payment field — collect a payment on submit via a Commerce order; notifications/integrations are held until the order is paid.",
     "dompdf/dompdf": "Enables submission PDF generation — attach a print-ready PDF of a submission to notification emails and download it from the CP submission detail."
   },
@@ -61,7 +61,7 @@
       "craftcms/plugin-installer": true
     },
     "platform": {
-      "php": "8.2"
+      "php": "8.5"
     }
   },
   "scripts": {

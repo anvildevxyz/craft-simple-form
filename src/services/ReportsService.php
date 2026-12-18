@@ -225,7 +225,9 @@ class ReportsService extends Component
             ->siteId($siteId)
             ->formId($formId)
             ->status(null)
-            ->each(500);
+            // Craft 6: lazy() is the element query's batched cursor; Yii's
+            // each() is gone.
+            ->lazy(500);
 
         foreach ($submissions as $submission) {
             $data = $submission->data ?? [];

@@ -8,16 +8,19 @@ use anvildev\simpleform\helpers\FieldQueryHelper;
 use anvildev\simpleform\helpers\SafeUrl;
 use anvildev\simpleform\Plugin;
 use anvildev\simpleform\traits\HasPropagation;
+use anvildev\simpleform\validators\LegacyElementRules;
 use Craft;
 use craft\base\Element;
 use craft\helpers\DateTimeHelper;
 use craft\helpers\Db;
 use craft\helpers\StringHelper;
+use CraftCms\RulesetValidation\Attributes\Ruleset;
 use DateTime;
 
 /**
  * @phpstan-import-type ResolvedFieldRow from FieldQueryHelper
  */
+#[Ruleset(LegacyElementRules::class)]
 class Form extends Element
 {
     use HasPropagation;
@@ -223,14 +226,6 @@ class Form extends Element
     public function __toString(): string
     {
         return $this->title ?? $this->name ?? '';
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function datetimeAttributes(): array
-    {
-        return [...parent::datetimeAttributes(), 'openDate', 'closeDate'];
     }
 
     /**
@@ -456,14 +451,26 @@ class Form extends Element
      * {@see self::hasTitles()} makes Craft reject a blank title on save. Default
      * it to the Name so leaving Title empty is genuinely allowed, matching how
      * the editor presents it (#428).
+     *
+     * Craft 6 has no beforeValidate(). LegacyElementRules calls this method
+     * before the rules run.
      */
-    public function beforeValidate(): bool
+    public function prepareLegacyValidation(): void
     {
         if (($this->title ?? '') === '') {
             $this->title = $this->name;
         }
+    }
 
-        return parent::beforeValidate();
+    /**
+     * Craft 6: the legacy defineRules() bridge reads the errors through
+     * getErrors(). Without this override every rule error is lost.
+     *
+     * @return array<string, list<string>>|list<string>
+     */
+    public function getErrors(?string $attribute = null): array
+    {
+        return $attribute === null ? $this->errors()->getMessages() : $this->errors()->get($attribute);
     }
 
     /**
@@ -471,7 +478,9 @@ class Form extends Element
      */
     protected function defineRules(): array
     {
-        $rules = parent::defineRules();
+        // No parent::defineRules(): Craft 6's Element has none. The bridge
+        // (LegacyElementRules) adds the base element rules itself.
+        $rules = [];
 
         $rules[] = [['name', 'handle'], 'required'];
         $rules[] = [['name', 'handle'], 'string', 'max' => 255];
