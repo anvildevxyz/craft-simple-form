@@ -8,7 +8,7 @@ use craft\elements\db\ElementQuery;
 use craft\helpers\Db;
 
 /**
- * @extends ElementQuery<int, Submission>
+ * @extends ElementQuery<Submission>
  *
  * @method Submission[] all($db = null)
  * @method Submission|null one($db = null)

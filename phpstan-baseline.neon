@@ -1,0 +1,1075 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^PHPDoc tag @var with type anvildev\\simpleform\\Plugin\|null is not subtype of native type anvildev\\simpleform\\Plugin\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/Editions.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>edition" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/Editions.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: src/console/controllers/DoctorController.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/console/controllers/FormsController.php
+
+		-
+			message: '#^Property anvildev\\simpleform\\models\\CouponModel\:\:\$expiryDate \(DateTime\|null\) does not accept DateTimeInterface\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/controllers/CouponsController.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/controllers/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$errors of method anvildev\\simpleform\\controllers\\FieldsController\:\:asJsonErrors\(\) expects array\<string, list\<string\>\>, non\-empty\-array\<string, array\<string\>\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/controllers/FieldsController.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\controllers\\FormsController\:\:formEditStats\(\) should return array\{breakdown\: array\{total\: int, new\: int, read\: int, archived\: int, spam\: int\}, last\: DateTime\|null\}\|null but returns array\{breakdown\: array\{total\: int, new\: int, read\: int, archived\: int, spam\: int\}, last\: DateTimeInterface\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\controllers\\FormsController\:\:formStats\(\) should return array\<int, array\{count\: int, spam\: int, last\: DateTime\|null\}\> but returns non\-empty\-array\<int, array\{count\: int, spam\?\: int, last\: DateTimeInterface\|null\}\|array\{spam\: int\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{handle\: string, name\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#1 \$errors of method anvildev\\simpleform\\controllers\\FormsController\:\:asJsonErrors\(\) expects array\<string, list\<string\>\>, array\<int\<0, max\>\|string, list\<string\>\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method anvildev\\simpleform\\services\\SubmitMessagesService\:\:danglingReferences\(\) expects list\<array\<string, mixed\>\>, array\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method anvildev\\simpleform\\services\\SubmitMessagesService\:\:validate\(\) expects list\<array\<string, mixed\>\>, array\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Parameter \#2 \$rows of method anvildev\\simpleform\\services\\SubmitMessagesService\:\:sync\(\) expects list\<array\<string, mixed\>\>, array\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/controllers/FormsController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/controllers/IntegrationsController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>email" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/controllers/NotificationsController.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/controllers/SubmissionsController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>username" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/controllers/SubmissionsController.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\Form\:\:addError\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: src/elements/Form.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/elements/Form.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\elements\\Form\:\:getErrors\(\) should return array\<int\<0, max\>\|string, list\<string\>\|string\> but returns array\<array\<string\>\|string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/elements/Form.php
+
+		-
+			message: '#^Parameter \#1 \$class of attribute class CraftCms\\RulesetValidation\\Attributes\\Ruleset constructor expects class\-string\<CraftCms\\RulesetValidation\\Ruleset\<CraftCms\\RulesetValidation\\Contracts\\ValidatesWithRuleset\>\>, ''anvildev\\\\simpleform\\\\validators\\\\LegacyElementRules'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/elements/Form.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{label\: string, type\: string, value\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/elements/Submission.php
+
+		-
+			message: '#^Access to an undefined property anvildev\\simpleform\\elements\\db\\FormQuery\:\:\$subQuery\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Query\\Builder\:\:whereParam\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\FormQuery\:\:joinElementTable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Call to an undefined static method CraftCms\\Cms\\Element\\Queries\\ElementQuery\<anvildev\\simpleform\\elements\\Form\>\:\:beforePrepare\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Parameter \#1 \$table of method Illuminate\\Database\\Query\\Builder\:\:leftJoin\(\) expects Illuminate\\Contracts\\Database\\Query\\Expression\|string, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Parameter \#3 \$operator of method Illuminate\\Database\\Query\\Builder\:\:leftJoin\(\) expects string\|null, array\<string, int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/elements/db/FormQuery.php
+
+		-
+			message: '#^Access to an undefined property anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:\$subQuery\.$#'
+			identifier: property.notFound
+			count: 6
+			path: src/elements/db/SubmissionQuery.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Query\\Builder\:\:whereParam\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: src/elements/db/SubmissionQuery.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:joinElementTable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/elements/db/SubmissionQuery.php
+
+		-
+			message: '#^Call to an undefined static method CraftCms\\Cms\\Element\\Queries\\ElementQuery\<anvildev\\simpleform\\elements\\Submission\>\:\:beforePrepare\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: src/elements/db/SubmissionQuery.php
+
+		-
+			message: '#^Possibly invalid array key type bool\|float\|int\|string\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: src/fields/CheckboxFieldType.php
+
+		-
+			message: '#^Possibly invalid array key type bool\|float\|int\|string\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: src/fields/FieldType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/ConditionalRuleType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\ConditionalRuleType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/ConditionalRuleType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\ConditionalRuleType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/ConditionalRuleType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/ConditionalRuleType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FieldConditionalType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldConditionalType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FieldConditionalType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldConditionalType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FieldConditionalType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FieldConditionalType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FieldOptionType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldOptionType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FieldOptionType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldOptionType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FieldOptionType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FieldOptionType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FieldRelationOptionType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldRelationOptionType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FieldRelationOptionType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldRelationOptionType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FieldRelationOptionType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FieldRelationOptionType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FieldRelationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldRelationType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FieldRelationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldRelationType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FieldRelationType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FieldRelationType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FieldValidationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldValidationType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FieldValidationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FieldValidationType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FieldValidationType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FieldValidationType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FormFieldType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormFieldType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FormFieldType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormFieldType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FormFieldType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FormFieldType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FormIntegrationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormIntegrationType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FormIntegrationType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormIntegrationType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FormIntegrationType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FormIntegrationType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/FormType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/FormType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\FormType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/FormType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/FormType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 2
+			path: src/gql/types/SimpleFormObjectType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 2
+			path: src/gql/types/SimpleFormObjectType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 2
+			path: src/gql/types/SimpleFormObjectType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/SubmissionErrorType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SubmissionErrorType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/SubmissionErrorType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SubmissionErrorType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/SubmissionErrorType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/SubmissionErrorType.php
+
+		-
+			message: '#^Cannot import type alias GqlFieldDefinitionMap\: type alias does not exist in anvildev\\simpleform\\gql\\types\\SimpleFormObjectType\.$#'
+			identifier: typeAlias.notFound
+			count: 1
+			path: src/gql/types/SubmitFormPayloadType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SubmitFormPayloadType\:\:getFieldDefinitions\(\) has invalid return type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/gql/types/SubmitFormPayloadType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\gql\\types\\SubmitFormPayloadType\:\:getFieldDefinitions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/gql/types/SubmitFormPayloadType.php
+
+		-
+			message: '#^PHPDoc tag @return with type anvildev\\simpleform\\gql\\types\\GqlFieldDefinitionMap is incompatible with native type array\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/gql/types/SubmitFormPayloadType.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\helpers\\SafeUrl\:\:resolveOption\(\) has parameter \$ips with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/helpers/SafeUrl.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/helpers/SubmissionCsv.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/helpers/SubmissionCsv.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>handle" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/integrations/AbstractChatIntegration.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/integrations/AbstractChatIntegration.php
+
+		-
+			message: '#^Call to an undefined method CraftCms\\Cms\\Entry\\Elements\\Entry\:\:getErrors\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/integrations/CraftElementIntegration.php
+
+		-
+			message: '#^Call to an undefined method CraftCms\\Cms\\User\\Elements\\User\:\:getErrors\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/integrations/CraftElementIntegration.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/integrations/CraftElementIntegration.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/integrations/GoogleSheetsIntegration.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\integrations\\support\\ElementMapping\:\:userGroupOptions\(\) should return list\<array\{label\: string, value\: string\}\> but returns array\<array\{label\: string, value\: string\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/integrations/support/ElementMapping.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between CraftCms\\Cms\\Section\\Enums\\SectionType\|null and ''single'' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/integrations/support/ElementMapping.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between CraftCms\\Cms\\Section\\Enums\\SectionType\|null and ''single'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/integrations/support/ElementMapping.php
+
+		-
+			message: '#^Property craft\\base\\Plugin\:\:\$version \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: src/mcp/McpServer.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/mcp/McpToken.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/mcp/McpToken.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\mcp\\TokenManager\:\:allTokens\(\) should return list\<anvildev\\simpleform\\mcp\\McpToken\> but returns array\<anvildev\\simpleform\\mcp\\McpToken\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/mcp/TokenManager.php
+
+		-
+			message: '#^Instanceof between anvildev\\simpleform\\elements\\Form and anvildev\\simpleform\\elements\\Form will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/mcp/resources/AbstractFormResource.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/mcp/tools/CategorizeSubmissionsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/CategorizeSubmissionsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/DetectSpamPatternsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/ExportSubmissionsTool.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\mcp\\tools\\ListFormsTool\:\:call\(\) should return array\{forms\: list\<array\{id\: int, handle\: string\|null, name\: string\|null, fieldCount\: int\}\>\} but returns array\{forms\: array\<array\{id\: int, handle\: string\|null, name\: string\|null, fieldCount\: int\<0, max\>\}\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/mcp/tools/ListFormsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/QuerySubmissionsTool.php
+
+		-
+			message: '#^Parameter \#1 \$orderedFieldIds of static method anvildev\\simpleform\\mcp\\tools\\support\\FieldOps\:\:reorder\(\) expects list\<int\>, non\-empty\-array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/ReorderFieldsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/SubmissionStatsTool.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>handle" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/mcp/tools/SubmissionStatsTool.php
+
+		-
+			message: '#^Parameter \#1 \$submissions of static method anvildev\\simpleform\\mcp\\tools\\support\\SubmissionQueryBuilder\:\:applyFieldMatch\(\) expects list\<anvildev\\simpleform\\elements\\Submission\>, array\<anvildev\\simpleform\\elements\\Submission\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/mcp/tools/SummarizeSubmissionsTool.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/mcp/tools/support/FieldOps.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{label\: string, type\: string, value\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/mcp/tools/support/InsightCorpus.php
+
+		-
+			message: '#^Call to an undefined method craft\\elements\\Asset\:\:setScenario\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/services/AssetUploadService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/CaptchaProviderRegistry.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\CouponsService\:\:getAll\(\) should return list\<anvildev\\simpleform\\models\\CouponModel\> but returns array\<anvildev\\simpleform\\models\\CouponModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/CouponsService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: src/services/EmailService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: src/services/EmailService.php
+
+		-
+			message: '#^Parameter \#1 \$fields of static method anvildev\\simpleform\\helpers\\JumpResolver\:\:stepSequence\(\) expects list\<array\<string, mixed\>\>, array\<int, non\-empty\-array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/FieldSyncService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/FieldTypeRegistry.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/services/FieldsService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>handle" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/services/FormPortabilityService.php
+
+		-
+			message: '#^Property anvildev\\simpleform\\models\\Settings\:\:\$errorMessage \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: src/services/FormRenderService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/FormRenderService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\FormStructureService\:\:getFieldSets\(\) should return array\<int, list\<array\{id\: int, formId\: int, type\: string, name\: string, required\: bool, config\: array\<string, mixed\>, sortOrder\: int, label\: string, \.\.\.\}\>\> but returns array\<int, array\<mixed, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/FormStructureService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{id\: int, formId\: int, type\: string, name\: string, required\: bool, config\: array\<string, mixed\>, sortOrder\: int, label\: string, \.\.\.\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/services/FormStructureService.php
+
+		-
+			message: '#^Parameter \#3 \$fieldSet of method anvildev\\simpleform\\services\\FormStructureService\:\:applyFieldSetEvent\(\) expects list\<array\{id\: int, formId\: int, type\: string, name\: string, required\: bool, config\: array\<string, mixed\>, sortOrder\: int, label\: string, \.\.\.\}\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/FormStructureService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/IntegrationTypeRegistry.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\IntegrationsService\:\:getAllIntegrations\(\) should return list\<anvildev\\simpleform\\models\\IntegrationModel\> but returns array\<anvildev\\simpleform\\models\\IntegrationModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/IntegrationsService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\IntegrationsService\:\:getAttachedIntegrationIds\(\) should return list\<int\> but returns array\<int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/IntegrationsService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\IntegrationsService\:\:getIntegrationsForForm\(\) should return list\<anvildev\\simpleform\\models\\IntegrationModel\> but returns array\<anvildev\\simpleform\\models\\IntegrationModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/IntegrationsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/IntegrationsService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/services/IntegrationsService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/services/NotificationLogService.php
+
+		-
+			message: '#^Parameter \#1 \$formIds of method anvildev\\simpleform\\services\\NotificationLogService\:\:_formNames\(\) expects list\<int\>, array\<int\<0, max\>, int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/NotificationLogService.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method anvildev\\simpleform\\services\\NotificationLogService\:\:enrichRows\(\) expects list\<array\<string, mixed\>\>, non\-empty\-array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/services/NotificationLogService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\NotificationsService\:\:getForForm\(\) should return list\<anvildev\\simpleform\\models\\NotificationModel\> but returns array\<anvildev\\simpleform\\models\\NotificationModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/NotificationsService.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/services/PaymentsService.php
+
+		-
+			message: '#^Parameter \#1 \$element of method craft\\services\\Elements\:\:saveElement\(\) expects CraftCms\\Cms\\Element\\Contracts\\ElementInterface, craft\\commerce\\elements\\Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/PaymentsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \*NEVER\* and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/PaymentsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\models\\CouponModel and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/PaymentsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between int and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/PaymentsService.php
+
+		-
+			message: '#^Call to an undefined method craft\\elements\\Asset\:\:setScenario\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/services/PdfService.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''count'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: array\<string, int\<1, max\>\>, dist\: array\<int, int\<1, max\>\>\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>, dist\: array\<int, int\<1, max\>\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>, dist\: array\<int, int\<1, max\>\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''count'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: array\<string, int\<1, max\>\>, dist\: array\{\}\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: non\-empty\-array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''count'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: non\-empty\-array\<string, int\<1, max\>\>, dist\: array\{\}\}\|array\{count\: int\<1, max\>, sum\: int, options\: non\-empty\-array\<string, int\<1, max\>\>, dist\: non\-empty\-array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''count'' might not exist on array\{count\: int\<0, max\>, sum\: int, options\: array\<string, int\<1, max\>\>, dist\: array\{\}\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: non\-empty\-array\<int, int\<1, max\>\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>, sum\: int\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''dist'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: array\<string, int\<1, max\>\>, dist\: array\<int, int\<1, max\>\>\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>, dist\?\: array\<int, int\<1, max\>\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>, dist\?\: array\<int, int\<1, max\>\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''options'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: array\<string, int\<1, max\>\>, dist\: array\{\}\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: non\-empty\-array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''sum'' might not exist on array\{count\: int\<0, max\>, sum\: 0, options\: array\<string, int\<1, max\>\>, dist\: array\{\}\}\|array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: non\-empty\-array\<int, int\<1, max\>\>\}\|array\{options\: non\-empty\-array\<string, int\<1, max\>\>, count\?\: int\<1, max\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Offset ''sum'' might not exist on array\{count\: int\<1, max\>, sum\: int, options\?\: array\<string, int\<1, max\>\>, dist\: array\<int, int\<1, max\>\>\}\|array\{options\?\: non\-empty\-array\<string, int\<1, max\>\>, count\: int\<1, max\>, dist\: array\<int, int\<1, max\>\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/ReportsService.php
+
+		-
+			message: '#^Parameter \#1 \$ids of method anvildev\\simpleform\\services\\RetentionService\:\:anonymize\(\) expects list\<int\>, non\-empty\-array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/RetentionService.php
+
+		-
+			message: '#^Parameter \#1 \$ids of method anvildev\\simpleform\\services\\RetentionService\:\:hardDelete\(\) expects list\<int\>, non\-empty\-array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/RetentionService.php
+
+		-
+			message: '#^Parameter \#1 \$allowedTags of class CraftCms\\Cms\\Twig\\SecurityPolicy constructor expects list\<string\>, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/SafeRenderService.php
+
+		-
+			message: '#^Parameter \#4 \$allowedMethods of class CraftCms\\Cms\\Twig\\SecurityPolicy constructor expects array\<class\-string, list\<string\>\>, array\<class\-string, array\<string\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/SafeRenderService.php
+
+		-
+			message: '#^Parameter \#5 \$allowedProperties of class CraftCms\\Cms\\Twig\\SecurityPolicy constructor expects array\<class\-string, list\<string\>\>, array\<class\-string, array\<string\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/SafeRenderService.php
+
+		-
+			message: '#^Parameter \#6 \$allowedClasses of class CraftCms\\Cms\\Twig\\SecurityPolicy constructor expects list\<class\-string\>, array\<class\-string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/SafeRenderService.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/services/SubmissionService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between anvildev\\simpleform\\Plugin and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/services/SubmissionService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: src/services/SubmissionService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\SubmitMessagesService\:\:getForForm\(\) should return list\<anvildev\\simpleform\\models\\SubmitMessageModel\> but returns array\<anvildev\\simpleform\\models\\SubmitMessageModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/SubmitMessagesService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\SubmitMessagesService\:\:getForFormAndSite\(\) should return list\<anvildev\\simpleform\\models\\SubmitMessageModel\> but returns array\<anvildev\\simpleform\\models\\SubmitMessageModel\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/SubmitMessagesService.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\services\\SubmitMessagesService\:\:idsForForm\(\) should return list\<int\> but returns array\<int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/services/SubmitMessagesService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/services/SubmitMessagesService.php
+
+		-
+			message: '#^Parameter \#1 \$submitMessageIds of method anvildev\\simpleform\\services\\SubmitMessagesService\:\:messagesForMany\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/services/SubmitMessagesService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>admin" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/services/WorkflowService.php
+
+		-
+			message: '#^Class anvildev\\simpleform\\validators\\LegacyElementRules extends generic class CraftCms\\Cms\\Element\\Validation\\ElementRules but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/validators/LegacyElementRules.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/widgets/RecentSubmissionsWidget.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/widgets/RecentSubmissionsWidget.php
+
+		-
+			message: '#^Call to an undefined method anvildev\\simpleform\\elements\\db\\SubmissionQuery\:\:andWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/widgets/SubmissionCountWidget.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertSame\(\) with ''cached'' and ''cached'' will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 1
+			path: tests/unit/GoogleSheetsIntegrationTest.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method GuzzleHttp\\Middleware\:\:history\(\) expects array\<array\{request\: Psr\\Http\\Message\\RequestInterface, response\: Psr\\Http\\Message\\ResponseInterface\|null, error\: mixed, options\: array\<mixed\>\}\>\|ArrayAccess\<int, array\{request\: Psr\\Http\\Message\\RequestInterface, response\: Psr\\Http\\Message\\ResponseInterface\|null, error\: mixed, options\: array\<mixed\>\}\>, array\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/unit/GoogleSheetsIntegrationTest.php
+
+		-
+			message: '#^Property anvildev\\simpleform\\tests\\unit\\MockGoogleSheetsIntegration\:\:\$history \(array\<int, array\<string, mixed\>\>\) does not accept array\<array\<string, mixed\>\>\|ArrayAccess\<int, array\<string, mixed\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/unit/GoogleSheetsIntegrationTest.php
+
+		-
+			message: '#^Call to function property_exists\(\) with anvildev\\simpleform\\stencils\\Stencil and ''bogus'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: tests/unit/StencilLibraryTest.php
+
+		-
+			message: '#^Method anvildev\\simpleform\\integrations\\WebhookIntegration@anonymous/tests/unit/WebhookIntegrationTest\.php\:112\:\:__construct\(\) has parameter \$stack with generic class GuzzleHttp\\HandlerStack but does not specify its types\: THandler$#'
+			identifier: missingType.generics
+			count: 1
+			path: tests/unit/WebhookIntegrationTest.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, array\<array\<string, mixed\>\>\|ArrayAccess\<int, array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/unit/WebhookIntegrationTest.php
+
+		-
+			message: '#^Method class@anonymous/tests/unit/_bootstrap\.php\:45\:\:translate\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/unit/_bootstrap.php
+
+		-
+			message: '#^Parameter \#1 \$app of static method Illuminate\\Support\\Facades\\Facade\:\:setFacadeApplication\(\) expects Illuminate\\Contracts\\Foundation\\Application\|null, Illuminate\\Container\\Container given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/unit/_bootstrap.php

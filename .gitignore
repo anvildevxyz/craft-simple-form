@@ -22,3 +22,4 @@ cpresources/
 scripts/browser-smoke/report-*.md
 scripts/browser-smoke/challenge-report-*.md
 scripts/browser-smoke/challenge-shots/
+.phpstan/
