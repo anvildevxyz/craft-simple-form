@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0-beta.1 - 2026-12-19
+
+First beta for Craft CMS 6. This version requires Craft CMS 6 and PHP 8.5. Use 1.x for Craft CMS 5.
+
+### Changed
+
+- Simple Form now requires `craftcms/cms` ^6.0.0-beta.1, `craftcms/yii2-adapter` ^6.0.0-beta.1 and PHP ^8.5.
+- The MCP tools register with Craft 6's built-in MCP server and check their permissions there.
+- Code-defined forms now apply after `craft:up` when `applyFormsConfigOnUp` is on.
+
+### Fixed
+
+- Fixed the form builder on Craft 6. It showed "No fields yet" for a form with fields, and saving the form deleted all of its fields.
+- A form save no longer deletes the fields or conditional messages when the builder did not post them.
+- Fixed the form validation rules on Craft 6. A form could save with an empty name or handle, a duplicate handle, a close date before the open date, or an unsafe redirect URL.
+- Fixed the CP buttons, toggles and dropdowns on Craft 6 screens.
+- Fixed the GraphQL schema build on Craft 6.
+- Fixed the submission filters, the CSV export and the reports on Craft 6.
+- Fixed the console exports and the MCP submission tools, which listed each submission once per site.
+- Fixed "Download PDF" and the default notification body for submissions with a repeater field.
+- Fixed the SSRF protection, which used only the last IP address of a host with more than one.
+
 ## 1.2.0 - 2026-11-08
 
 ### Added

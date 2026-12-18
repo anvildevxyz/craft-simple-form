@@ -18,7 +18,9 @@ A lightweight, translatable form builder for Craft CMS. Create forms in the Cont
 
 ## Requirements
 
-Craft CMS 5.x and PHP 8.2 or later.
+Craft CMS 6 (6.0.0-beta.1 or later) with `craftcms/yii2-adapter`, and PHP 8.5 or later.
+
+Version 2.x supports Craft 6 only. For Craft CMS 5, use version 1.x.
 
 ## Installation
 
