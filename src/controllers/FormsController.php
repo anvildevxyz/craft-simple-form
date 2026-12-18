@@ -260,14 +260,24 @@ class FormsController extends Controller
         ) ?? PropagationMethod::None;
 
         // The field builder posts its whole set as JSON; sync it after the form saves.
-        $items = $this->parseFieldsData((string)$request->getBodyParam('fieldsData', ''));
+        // The builder always posts at least `[]`. An empty value means it never ran
+        // (a script error, or a CP screen that loaded without it), so keep the stored
+        // fields: syncing an empty set would delete every field on the form.
+        $rawFieldsData = (string)$request->getBodyParam('fieldsData', '');
+        $fieldsPosted = $rawFieldsData !== '';
+        $items = $fieldsPosted
+            ? $this->parseFieldsData($rawFieldsData)
+            : $this->parseFieldsData($this->fieldsToBuilderJson($existingFields));
         $fieldSync = new FieldSyncService();
 
         // Conditional submit messages (#266): the Confirmation tab posts its whole
         // ordered set as JSON, synced (validate → replace-in-transaction) after the
         // form saves, mirroring the field builder. Kept for the failure re-renders
         // so in-progress rows aren't lost.
-        $messageRows = $this->parseFieldsData((string)$request->getBodyParam('submitMessagesData', ''));
+        // Same rule as the field set: an empty value means the editor never ran.
+        $rawMessagesData = (string)$request->getBodyParam('submitMessagesData', '');
+        $messagesPosted = $rawMessagesData !== '';
+        $messageRows = $messagesPosted ? $this->parseFieldsData($rawMessagesData) : [];
         $submitMessagesJson = $this->encodeBuilderJson($messageRows);
         // Handles the message rules may reference — the form's live field handles.
         $validHandles = [];
@@ -404,10 +414,14 @@ class FormsController extends Controller
         }
 
         try {
-            $fieldSync->sync($form, $items, $site->id);
+            if ($fieldsPosted) {
+                $fieldSync->sync($form, $items, $site->id);
+            }
             // Sync the conditional messages against the freshly-saved field set, so
             // rules are pruned against the handles that actually survived the save.
-            $submitMessages->sync((int) $form->id, $messageRows, $site->id, $validHandles, $form->supportedSiteIds());
+            if ($messagesPosted) {
+                $submitMessages->sync((int) $form->id, $messageRows, $site->id, $validHandles, $form->supportedSiteIds());
+            }
         } catch (\Throwable $e) {
             Craft::warning('Field sync failed: ' . $e->getMessage(), 'simple-form');
             Craft::$app->getSession()->setError(Craft::t('simple-form', 'Form saved, but its fields could not be saved.'));
